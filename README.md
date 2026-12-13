@@ -76,3 +76,20 @@ For API coverage without browser binaries, run `uv run --locked pytest tests/api
 On a fresh Linux machine, add `--with-deps` to the browser install command. For a targeted run against a fresh database, use `uv run --locked pytest tests/ui/booking --browser webkit --device "iPhone 14 Pro" --mobile-width 393 -k q01_01`.
 
 Each matrix profile writes an HTML report and JUnit XML under `test-results/`. Failed browser tests retain traces and screenshots. Open a trace with `uv run --locked playwright show-trace path/to/trace.zip`.
+
+## Run by tag in GitHub Actions
+
+Open **Actions → Booking end-to-end → Run workflow** in the application repository and choose `suite: Python` and `tag: all`, `ui`, `api`, or `smoke`. This workflow runs the selected tests against a disposable PostgreSQL instance.
+
+Use `bash scripts/run-matrix.sh ui` locally to run by marker across UI profiles.
+
+## Test catalog
+
+The [test catalog](https://fredd1337.github.io/barbershop-pytest-tests/) lists collected tests, tags, profiles, and source files. It rebuilds on every push to `main`, including merges. The repository's Pages source is **GitHub Actions**.
+
+To preview locally, generate the inventory and serve the folder over HTTP, then open `http://localhost:8000`.
+
+```sh
+uv run --locked python -m scripts.generate_test_catalog
+python3 -m http.server 8000 --directory docs/test-catalog
+```

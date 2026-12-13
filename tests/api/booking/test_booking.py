@@ -1,9 +1,13 @@
+import pytest
+
 from flows.api.booking.booking_api_flow import BookingApiFlow
 from test_data.booking import (
     BREAK_START,
     LAST_START_BEFORE_BREAK,
     OVERLAPPING_START,
 )
+
+pytestmark = pytest.mark.api
 
 
 def test_q01_03_concurrent_requests_produce_one_booking_and_one_conflict(

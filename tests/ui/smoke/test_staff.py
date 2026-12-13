@@ -1,6 +1,10 @@
+import pytest
+
 from pages.ui.booking.staff_page import StaffPage
 from pages.ui.smoke.site_page import SitePage
 from test_data.site_smoke import REVIEW_PAGE, STAFF_PAGES
+
+pytestmark = [pytest.mark.ui, pytest.mark.smoke]
 
 
 def test_admin_pages_render_controls_for_seeded_studio(
