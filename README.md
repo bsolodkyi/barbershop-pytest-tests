@@ -39,7 +39,7 @@ The suite checks for horizontal page overflow. The full matrix runs **36 test ex
 
 ## Test environment
 
-Use a local test instance of cabinet.74 with a fresh PostgreSQL database and synthetic data. The application repository is private. The public repository runs static checks and public smoke tests on the hosted preview. The application’s CI runs the complete suite on an isolated PostgreSQL database.
+Use a local test instance of cabinet.74 with a fresh PostgreSQL database and synthetic data. The application repository is private. The public repository runs the selected tests against a pinned [public application snapshot](https://github.com/bsolodkyi/barbershop-portfolio/tree/f75e4114ece28017a4b2e96e6f613156e3024d09) with disposable PostgreSQL and synthetic data. It can also run read-only smoke tests on the hosted preview.
 
 - HTTP origin in `E2E_BASE_URL` (default `http://localhost:3100`)
 - Credentials in `BOOKING_DEMO_ADMIN_EMAIL`, `BOOKING_DEMO_ADMIN_PASSWORD`, `BOOKING_DEMO_BARBER_EMAIL`, and `BOOKING_DEMO_BARBER_PASSWORD`
@@ -51,7 +51,7 @@ The suite generates synthetic customer data and starts each browser profile on a
 
 ## Smoke test the hosted preview
 
-To run **Browser smoke against Cloudflare preview**, open **Actions → Checks → Run workflow** on `main`. The job checks public pages, the staff login screen, and the guest redirect in Chromium with read-only browser traffic. Reports are attached to the Actions run.
+To run **Browser smoke against Cloudflare preview**, open **Actions → Checks → Run workflow** on `main` and select `target: preview`. The job checks public pages, the staff login screen, and the guest redirect in Chromium with read-only browser traffic. Reports are attached to the Actions run.
 
 ```sh
 E2E_PREVIEW=1 uv run --locked pytest tests/ui/smoke/test_public.py --browser chromium
@@ -79,7 +79,7 @@ Each matrix profile writes an HTML report and JUnit XML under `test-results/`. F
 
 ## Run by tag in GitHub Actions
 
-Open **Actions → Booking end-to-end → Run workflow** in the application repository and choose `suite: Python` and `tag: all`, `ui`, `api`, or `smoke`. This workflow runs the selected tests against a disposable PostgreSQL instance.
+Open **Actions → Checks → Run workflow** in this repository. Leave `target: isolated` selected and choose `tag: all`, `ui`, `api`, or `smoke`. Reports are attached to the run as `isolated-test-reports`. The `preview` target runs the read-only public smoke suite.
 
 Use `bash scripts/run-matrix.sh ui` locally to run by marker across UI profiles.
 
