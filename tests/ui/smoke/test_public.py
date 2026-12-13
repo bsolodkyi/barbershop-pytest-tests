@@ -3,6 +3,8 @@ import pytest
 from pages.ui.smoke.site_page import PageCheck, SitePage
 from test_data.site_smoke import PUBLIC_PAGES
 
+pytestmark = [pytest.mark.ui, pytest.mark.smoke]
+
 
 @pytest.mark.parametrize("check", PUBLIC_PAGES, ids=[p[0] for p in PUBLIC_PAGES])
 def test_public_page_renders_main_controls(

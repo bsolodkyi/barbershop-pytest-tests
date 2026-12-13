@@ -1,6 +1,10 @@
+import pytest
+
 from flows.api.booking.booking_api_flow import BookingApiFlow
 from flows.ui.booking.booking_lifecycle_flow import BookingLifecycleFlow
 from flows.ui.booking.staff_access_flow import StaffAccessFlow
+
+pytestmark = pytest.mark.ui
 
 
 def test_q01_01_customer_books_and_staff_reschedules_and_cancels(

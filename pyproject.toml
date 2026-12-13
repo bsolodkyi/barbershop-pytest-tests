@@ -22,6 +22,11 @@ testpaths = ["tests"]
 pythonpath = ["."]
 addopts = "--strict-config --strict-markers --tracing=retain-on-failure --screenshot=only-on-failure"
 reruns = 2
+markers = [
+    "api: HTTP API tests",
+    "ui: browser UI tests",
+    "smoke: page and access smoke tests",
+]
 
 [tool.ruff]
 target-version = "py312"
