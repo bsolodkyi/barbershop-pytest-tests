@@ -6,6 +6,8 @@ A QA automation portfolio covering public appointment booking and staff workflow
 
 Explore the application on Cloudflare preview. [Public website](https://cabinet74-preview.barbershop-project.workers.dev/) · [Admin login](https://cabinet74-preview.barbershop-project.workers.dev/admin/login)
 
+For project context, coding rules, and development workflows for Codex and Claude Code, see the [AI agent guide](docs/ai-agents/README.md).
+
 ## Start with the code
 
 - [Booking UI specs](tests/ui/booking/test_appointment.py) and [booking API specs](tests/api/booking/test_booking.py) read as named flow calls.
